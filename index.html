@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DocsDoctor — The README, Edited</title>
+<meta name="description" content="DocsDoctor analyses README files in your browser: transparent structure scoring, link and format checks, readability stats, and a fix generator that builds an improved README skeleton. No upload to any server.">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f1e7'/%3E%3Ctext x='15' y='24' font-family='Georgia,serif' font-size='21' text-anchor='middle' fill='%2314120e'%3ED%3C/text%3E%3Ccircle cx='25' cy='22' r='2.6' fill='%23c8102e'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DocsDoctor — free open-source tool">
+<meta property="og:description" content="Documentation quality system: score your README, find missing sections and generate an improved skeleton.">
+<meta property="og:url" content="https://docs-doctor-scorpion21.vercel.app/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DocsDoctor — free open-source tool">
+<meta name="twitter:description" content="Documentation quality system: score your README, find missing sections and generate an improved skeleton.">
+<link rel="canonical" href="https://docs-doctor-scorpion21.vercel.app/">
+</head>
+<body data-view="dashboard">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="sidebar" id="sidebar" aria-label="Primary">
+  <a class="brand" href="#" data-goto-link="dashboard" aria-label="DocsDoctor home">
+    <span class="brand-text"><strong>DocsDoctor<em>.</em></strong><small>Documentation, edited</small></span>
+  </a>
+  <nav class="nav" aria-label="DocsDoctor modules">
+    <button class="nav-item is-active" data-view="dashboard" aria-current="page"><span class="nav-num">01</span>Cover</button>
+    <button class="nav-item" data-view="analyzer"><span class="nav-num">02</span>Analyzer<span class="nav-badge" id="badgeScore">—</span></button>
+    <button class="nav-item" data-view="links"><span class="nav-num">03</span>Links<span class="nav-badge nav-badge--warn" id="badgeIssues">0</span></button>
+    <button class="nav-item" data-view="readability"><span class="nav-num">04</span>Readability</button>
+    <button class="nav-item" data-view="fixer"><span class="nav-num">05</span>Fixer</button>
+    <button class="nav-item" data-view="samples"><span class="nav-num">06</span>Samples</button>
+    <button class="nav-item" data-view="history"><span class="nav-num">07</span>History<span class="nav-badge" id="badgeHistory">0</span></button>
+    <button class="nav-item" data-view="settings"><span class="nav-num">08</span>Settings</button>
+  </nav>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v1.6H3zM3 11.2h18v1.6H3zM3 15.4h12v1.6H3z"/></svg>
+  </button>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="content">
+  <div class="topbar">
+    <div class="topbar-title">
+      <p class="topbar-kicker">DocsDoctor <span aria-hidden="true">/</span> <span id="viewSubtitle">Documentation health at a glance</span></p>
+      <h1 id="viewTitle">Dashboard</h1>
+    </div>
+    <div class="topbar-meta"><span class="doc-chip" id="currentDocChip">No document loaded</span></div>
+  </div>
+
+  <main id="main" class="main" tabindex="-1">
+
+    <!-- ===== 1. COVER / DASHBOARD ===== -->
+    <section class="view is-active" id="view-dashboard" aria-label="Dashboard">
+      <article class="hero">
+        <div class="hero-meta">
+          <span>Vol. I — The Documentation Issue</span>
+          <span class="hero-meta-mid" id="editionDate">Today&rsquo;s edition</span>
+          <span class="hero-meta-red">Free &amp; open source</span>
+        </div>
+        <p class="masthead" aria-hidden="true" data-split="chars">DocsDoctor<span class="masthead-dot">.</span></p>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="lede-kicker"><span class="kicker-rule" aria-hidden="true"></span>Ten checks &middot; One hundred points &middot; No upload</p>
+            <h2 class="hero-headline" data-split="lines" aria-label="Your README, read the way an editor reads."><span class="line-mask"><span class="line-inner">Your README,</span></span><span class="line-mask"><span class="line-inner">read the way</span></span><span class="line-mask"><span class="line-inner"><em>an editor</em> reads.</span></span></h2>
+            <p class="hero-standfirst">Most READMEs lose their reader in the first screen. DocsDoctor marks exactly where — title, install, usage, the small print — and explains every point it gives or takes away. In your browser. Nothing leaves the desk.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg magnetic" data-goto="analyzer" type="button">Analyze my README <span aria-hidden="true">&rarr;</span></button>
+              <button class="btn btn-secondary btn-lg magnetic" data-goto="samples" type="button">See a weak one marked</button>
+            </div>
+            <p class="hero-note">Analysis runs locally &middot; No account &middot; History stays in your browser</p>
+          </div>
+          <figure class="hero-figure">
+            <div class="hero-img-wrap border-beam">
+              <img class="hero-img" src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=80" alt="A grand library hall with tall shelves of books" fetchpriority="high">
+              <span class="hero-verdict" aria-hidden="true">Marked<br>in red<em>.</em></span>
+            </div>
+            <figcaption><span>The reading room.</span> Every document deserves a second pair of eyes. <span class="fig-credit">Photography via Unsplash</span></figcaption>
+          </figure>
+        </div>
+        <p class="scroll-cue" aria-hidden="true">Scroll<span></span></p>
+      </article>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Structure score<i></i>Link &amp; format<i></i>Readability<i></i>Fix generator<i></i>Your words kept<i></i>Nothing uploaded<i></i></span>
+          <span>Structure score<i></i>Link &amp; format<i></i>Readability<i></i>Fix generator<i></i>Your words kept<i></i>Nothing uploaded<i></i></span>
+        </div>
+      </div>
+
+      <section class="section stats-section reveal" aria-label="Your documentation numbers">
+        <div class="section-head">
+          <p class="section-kicker">The ledger</p>
+          <h2>Your numbers,<br><em>honestly kept.</em></h2>
+          <p class="section-standfirst">Only what you have actually analyzed in this browser. No invented totals, no borrowed applause.</p>
+        </div>
+        <div class="stat-grid" id="statGrid" aria-label="Documentation statistics"></div>
+      </section>
+
+      <section class="section showcase" aria-label="What DocsDoctor does">
+        <div class="section-head reveal">
+          <p class="section-kicker">Inside this issue</p>
+          <h2>Four instruments,<br><em>one red pencil.</em></h2>
+        </div>
+        <div class="feature-list">
+          <button class="feature-row reveal" data-goto="analyzer" type="button">
+            <span class="feature-num">01</span>
+            <span class="feature-main"><strong>README Analyzer</strong><small>Ten structure checks, a hundred points, and the rule behind every point — printed in plain words.</small></span>
+            <span class="feature-meta">100 points</span>
+            <span class="feature-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+          <button class="feature-row reveal" data-goto="links" type="button">
+            <span class="feature-num">02</span>
+            <span class="feature-main"><strong>Link &amp; Format Checker</strong><small>Localhost links left in by accident, heading jumps, images without alt text, lines past the margin.</small></span>
+            <span class="feature-meta">Shape, not fetching</span>
+            <span class="feature-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+          <button class="feature-row reveal" data-goto="readability" type="button">
+            <span class="feature-num">03</span>
+            <span class="feature-main"><strong>Readability Stats</strong><small>Sentence length, reading time and a Flesch estimate — labelled as an estimate, because it is one.</small></span>
+            <span class="feature-meta">Prose only</span>
+            <span class="feature-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+          <button class="feature-row reveal" data-goto="fixer" type="button">
+            <span class="feature-num">04</span>
+            <span class="feature-main"><strong>Fix Generator</strong><small>Your sections kept word for word. Only the gaps are templated, marked TODO, for you to fill in.</small></span>
+            <span class="feature-meta">Nothing invented</span>
+            <span class="feature-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </section>
+
+
+      <section class="section bento-section" aria-label="Anatomy of a mark">
+        <div class="section-head reveal">
+          <p class="section-kicker">Anatomy of a mark</p>
+          <h2>What the pencil<br><em>actually sees.</em></h2>
+          <p class="section-standfirst">A specimen page, marked the way DocsDoctor marks yours &mdash; every note tied to a rule you can read.</p>
+        </div>
+        <div class="bento" data-stagger>
+          <article class="bento-tile bento-tile--specimen border-beam reveal">
+            <p class="bento-tag">Specimen &middot; marked up</p>
+            <div class="specimen" aria-hidden="true">
+              <p class="specimen-title"># my-project <span class="specimen-note specimen-note--ok">title &check;</span></p>
+              <p class="specimen-line specimen-line--struck">does stuff, trust me</p>
+              <p class="specimen-note specimen-note--bad">&larr; say what it is, in one line</p>
+              <p class="specimen-line">## Install</p>
+              <p class="specimen-code">npm install my-project</p>
+              <p class="specimen-line specimen-line--faint">## Usage &nbsp;&middot;&nbsp; ## License</p>
+              <p class="specimen-note specimen-note--ok">present &check; &nbsp; missing &mdash; templated for you</p>
+            </div>
+            <p class="bento-copy">Structure, not worth. The score reads whether a stranger can start &mdash; never whether your code is good.</p>
+          </article>
+          <article class="bento-tile bento-tile--ink reveal">
+            <p class="bento-tag bento-tag--light">The mark</p>
+            <p class="bento-score"><span data-count="100">100</span><small>/ 100</small></p>
+            <p class="bento-copy bento-copy--light">Ten checks. Pass is full points, warn is half, fail is none. The formula is printed in Settings, in full.</p>
+          </article>
+          <article class="bento-tile reveal">
+            <p class="bento-tag">The editor</p>
+            <svg class="editor-peep" viewBox="0 0 220 190" role="img" aria-label="Line drawing of an editor marking a page with a red pencil">
+              <path d="M38 168 C70 160 150 160 186 168" fill="none" stroke="#14120e" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M58 166 L66 104 C68 84 80 70 98 66 L124 66 C144 70 154 84 156 104 L162 166" fill="#fbf8f1" stroke="#14120e" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M98 66 L110 82 L124 66" fill="none" stroke="#14120e" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M82 92 h58 M82 108 h66 M82 124 h44" stroke="#c9bda2" stroke-width="3" stroke-linecap="round"/>
+              <path d="M82 108 C104 100 126 116 148 106" fill="none" stroke="#c8102e" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="104" cy="38" r="21" fill="#f6f1e7" stroke="#14120e" stroke-width="2.4"/>
+              <path d="M84 34 C88 16 120 14 125 34 C114 26 96 26 84 34Z" fill="#14120e"/>
+              <circle cx="97" cy="39" r="2.2" fill="#14120e"/><circle cx="112" cy="39" r="2.2" fill="#14120e"/>
+              <path d="M98 49 C103 52 108 52 112 49" fill="none" stroke="#14120e" stroke-width="2" stroke-linecap="round"/>
+              <path d="M92 60 L86 96 M118 60 L146 96" fill="none" stroke="#14120e" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M146 96 L176 70 L186 82 L158 108 Z" fill="#c8102e" stroke="#14120e" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M176 70 L192 58 L186 82Z" fill="#efe7d8" stroke="#14120e" stroke-width="2.2" stroke-linejoin="round"/>
+            </svg>
+            <p class="bento-copy">One red pencil, no upload. Your document never leaves this browser tab.</p>
+            <p class="bento-credit">Editor figure: original line illustration for DocsDoctor, in the hand-drawn spirit of <a href="https://www.openpeeps.com" target="_blank" rel="noopener">Open Peeps</a> (CC0) &amp; <a href="https://undraw.co" target="_blank" rel="noopener">unDraw</a>; no third-party artwork copied.</p>
+          </article>
+          <article class="bento-tile reveal">
+            <p class="bento-tag">Also on the desk</p>
+            <ul class="bento-list">
+              <li><strong>CLI twin</strong><span>Same checks from your terminal, for CI.</span></li>
+              <li><strong>Fix generator</strong><span>Your words kept; only gaps templated.</span></li>
+              <li><strong>Honest limits</strong><span>Links judged by shape, never fetched.</span></li>
+            </ul>
+            <button class="btn btn-secondary btn-sm magnetic" data-goto="samples" type="button">See it mark a sample</button>
+          </article>
+          <article class="bento-tile bento-tile--quote reveal">
+            <p class="bento-quote">&ldquo;A high mark means the structure is sound &mdash; <em>not that the instructions are right.</em>&rdquo;</p>
+            <p class="bento-tag">House rule No. 1</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section editorial reveal" aria-label="The method">
+        <figure class="editorial-figure">
+          <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=80" alt="A fountain pen writing on paper" loading="lazy">
+          <figcaption>The editor&rsquo;s desk. <span class="fig-credit">Photography via Unsplash</span></figcaption>
+        </figure>
+        <div class="editorial-copy">
+          <p class="section-kicker">The method</p>
+          <h2>Marked like a manuscript.<br><em>Returned with notes.</em></h2>
+          <div class="editorial-cols">
+            <p>Paste a README and it is read the way a stranger reads it: is there a title, does the opening say what the thing is, can a newcomer install it and run it without guessing? Every point, gained or lost, comes with its reasoning.</p>
+            <p>The pencil also checks the small print — and says plainly what it cannot do. Links are judged by their shape, never fetched. The score reads structure, not worth. <span class="red-note">A high mark means the structure is sound, not that the instructions are right.</span></p>
+          </div>
+          <ol class="steps">
+            <li><strong>Paste or upload</strong> a README in the Analyzer.</li>
+            <li><strong>Read the checks</strong> — every point shows its formula.</li>
+            <li><strong>Check links &amp; format</strong> for localhost URLs, heading jumps and missing alt text.</li>
+            <li><strong>Generate a fix</strong> — missing sections are templated around your existing content.</li>
+            <li><strong>Download</strong> the improved README and the report.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section record reveal" aria-label="Score record">
+        <div class="grid-2">
+          <article class="panel panel--chart">
+            <div class="panel-head"><h2>Score history</h2><span class="panel-tag">Last analyses</span></div>
+            <div class="chart" id="scoreChart" role="img" aria-label="Bar chart of README scores from recent analyses"></div>
+            <p class="panel-foot" id="scoreChartSummary"></p>
+          </article>
+          <article class="panel panel--recent">
+            <div class="panel-head"><h2>Recent analyses</h2>
+              <button class="btn btn-ghost" data-goto="history" type="button">Full history &rarr;</button></div>
+            <div class="table-wrap"><table class="table">
+              <caption class="sr-only">Recent README analyses stored in this browser</caption>
+              <thead><tr><th scope="col">Document</th><th scope="col">Score</th><th scope="col">Grade</th><th scope="col">Issues</th><th scope="col">When</th></tr></thead>
+              <tbody id="recentRows"></tbody>
+            </table></div>
+            <p class="empty-note" id="recentEmpty">Nothing on the desk yet. Paste a README, or load a sample and watch the pencil work.</p>
+            <div class="panel-actions">
+              <button class="btn btn-primary magnetic" data-goto="analyzer" type="button">Mark my README</button>
+              <button class="btn btn-secondary magnetic" data-goto="samples" type="button">Read the samples</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===== 2. README ANALYZER ===== -->
+    <section class="view" id="view-analyzer" aria-label="README analyzer">
+      <article class="panel reveal">
+        <div class="panel-head">
+          <h2>Submit the manuscript</h2>
+          <span class="panel-tag">Ten checks &middot; 100 points</span>
+        </div>
+        <p class="panel-intro">Paste the markdown, or upload a <code>.md</code> / <code>.txt</code> file, and it is read cold: title, description, badges, features, install, usage, code examples, screenshots, contributing, license. Structure only — it cannot tell whether your install commands actually work. That part is still on you.</p>
+        <div class="toolbar">
+          <label class="field field-grow"><span class="field-label">Document name</span>
+            <input type="text" id="docName" value="README.md" maxlength="80"></label>
+          <label class="btn btn-secondary file-btn">
+            Upload .md / .txt
+            <input type="file" id="docFile" accept=".md,.markdown,.txt,text/markdown,text/plain" class="sr-only">
+          </label>
+          <button class="btn btn-ghost" id="clearDoc" type="button">Clear</button>
+        </div>
+        <label class="field field-block"><span class="field-label">Markdown</span>
+          <textarea id="docInput" class="code-input" rows="14" spellcheck="false"
+            placeholder="# My Project&#10;&#10;Paste your README markdown here…"></textarea></label>
+        <div class="panel-actions">
+          <button class="btn btn-primary btn-lg magnetic" id="analyzeBtn" type="button">Mark it up <span aria-hidden="true">&rarr;</span></button>
+          <span class="char-count" id="charCount" role="status">0 characters</span>
+        </div>
+        <p class="form-error" id="analyzeError" role="alert" hidden></p>
+      </article>
+
+      <article class="panel panel--verdict border-beam" id="scorePanel" hidden>
+        <p class="verdict-kicker">The verdict</p>
+        <div class="score-header">
+          <div class="score-ring" id="scoreRing" role="img" aria-label="README score">
+            <strong id="scoreValue">0</strong><small>/ 100</small>
+          </div>
+          <div class="score-copy">
+            <h2 id="scoreGrade">—</h2>
+            <p class="panel-intro" id="scoreSummary"></p>
+            <div class="panel-actions">
+              <button class="btn btn-secondary btn-sm" data-goto="links" type="button">Link &amp; format issues</button>
+              <button class="btn btn-secondary btn-sm" data-goto="readability" type="button">Readability</button>
+              <button class="btn btn-primary btn-sm magnetic" data-goto="fixer" type="button">To the Fix Generator</button>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap checks-wrap"><table class="table">
+          <caption class="sr-only">Structure checks with points earned and the rule behind each check</caption>
+          <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Points</th><th scope="col">What was found</th><th scope="col">Rule (how points are earned)</th><th scope="col">Why points gained / lost</th></tr></thead>
+          <tbody id="checkRows"></tbody>
+        </table></div>
+      </article>
+    </section>
+
+    <!-- ===== 3. LINK & FORMAT CHECKER ===== -->
+    <section class="view" id="view-links" aria-label="Link and format checker">
+      <article class="panel reveal">
+        <div class="panel-head"><h2>The small print</h2><span class="panel-tag" id="issuesTag"></span></div>
+        <p class="panel-intro">Runs on the document from the Analyzer. Links are <strong>not</strong> fetched — this checks their shape only, so a well-formed link can still be dead. Relative links are flagged as “verify the file exists”, because the browser cannot see your repository.</p>
+        <div class="stat-grid stat-grid--small" id="linkStats"></div>
+        <div class="toolbar">
+          <label class="field"><span class="sr-only">Filter issues by severity</span>
+            <select id="issueFilter">
+              <option value="">All severities</option>
+              <option value="error">Errors</option>
+              <option value="warn">Warnings</option>
+              <option value="info">Info</option>
+            </select></label>
+          <label class="field"><span class="sr-only">Filter issues by type</span>
+            <select id="issueType">
+              <option value="">All types</option>
+              <option value="link">Links</option>
+              <option value="heading">Headings</option>
+              <option value="format">Format</option>
+              <option value="image">Images</option>
+            </select></label>
+        </div>
+        <div class="table-wrap"><table class="table">
+          <caption class="sr-only">Link and format issues found in the current document</caption>
+          <thead><tr><th scope="col">Severity</th><th scope="col">Type</th><th scope="col">Line</th><th scope="col">Issue</th><th scope="col">Detail</th></tr></thead>
+          <tbody id="issueRows"></tbody>
+        </table></div>
+        <p class="empty-note" id="issueEmpty" hidden>No issues match — or no document analyzed yet.</p>
+      </article>
+
+      <article class="panel reveal">
+        <div class="panel-head"><h2>All extracted links</h2><span class="panel-tag" id="linksTag"></span></div>
+        <div class="table-wrap"><table class="table">
+          <caption class="sr-only">Every markdown link and image found in the document</caption>
+          <thead><tr><th scope="col">Text / alt</th><th scope="col">Target</th><th scope="col">Kind</th><th scope="col">Line</th></tr></thead>
+          <tbody id="linkRows"></tbody>
+        </table></div>
+        <p class="empty-note" id="linksEmpty" hidden>No links found in the current document.</p>
+      </article>
+    </section>
+
+    <!-- ===== 4. READABILITY ===== -->
+    <section class="view" id="view-readability" aria-label="Readability statistics">
+      <article class="panel reveal">
+        <div class="panel-head"><h2>Reading ease</h2><span class="panel-tag">An estimate, labelled as one</span></div>
+        <p class="panel-intro">Computed on prose only (code blocks, links and markdown symbols are stripped first). The Flesch score uses a syllable-counting heuristic, so treat it as a rough estimate — technical terms make real documentation score lower than everyday text.</p>
+        <div class="stat-grid" id="readabilityStats"></div>
+        <div class="grid-2 readability-grid">
+          <div>
+            <h3 class="sub-title">Flesch Reading Ease</h3>
+            <div class="progress progress--big" aria-hidden="true"><span id="fleschBar"></span></div>
+            <p class="panel-foot" id="fleschNote"></p>
+            <div class="note-box"><strong>Formula:</strong> 206.835 − 1.015 × (words ÷ sentences) − 84.6 × (syllables ÷ words). Higher = easier to read. Most technical READMEs land between 30 and 60; that is normal.</div>
+          </div>
+          <div>
+            <h3 class="sub-title">Code vs prose</h3>
+            <div class="ratio-bar" aria-hidden="true">
+              <span id="ratioProse"></span><span id="ratioCode"></span>
+            </div>
+            <div class="chart-legend" aria-hidden="true">
+              <span><i class="swatch swatch--prose"></i>Prose</span>
+              <span><i class="swatch swatch--code"></i>Code blocks</span>
+            </div>
+            <p class="panel-foot" id="ratioNote"></p>
+          </div>
+        </div>
+        <p class="empty-note" id="readabilityEmpty" hidden>Analyze a document first — readability stats will appear here.</p>
+      </article>
+    </section>
+
+    <!-- ===== 5. FIX GENERATOR ===== -->
+    <section class="view" id="view-fixer" aria-label="Fix generator">
+      <article class="panel reveal">
+        <div class="panel-head">
+          <h2>The corrected proof</h2>
+          <span class="panel-tag">Your words kept &middot; gaps templated</span>
+        </div>
+        <p class="panel-intro">Builds an improved README skeleton: sections you already wrote are kept word-for-word, missing sections are inserted as clearly marked templates (<code>&lt;!-- TODO: … --&gt;</code>) for you to fill in. Nothing is invented about your project. Edit the result, preview it safely, then download.</p>
+        <div class="panel-actions panel-actions--top">
+          <button class="btn btn-primary magnetic" id="generateFix" type="button">Set the corrected proof</button>
+          <button class="btn btn-secondary" id="rescoreFix" type="button">Re-score this draft</button>
+          <button class="btn btn-secondary" id="downloadFix" type="button">Download README.md</button>
+          <span class="char-count" id="fixScore" role="status"></span>
+        </div>
+        <div class="grid-2 grid-2--editor">
+          <label class="field"><span class="field-label">Improved markdown (editable)</span>
+            <textarea id="fixOutput" class="code-input" rows="24" spellcheck="false"
+              placeholder="Generate the fix after analyzing a document."></textarea></label>
+          <div class="field proof-field">
+            <span class="field-label">The proof, as marked (HTML-escaped, safe)</span>
+            <div class="preview" id="fixPreview" aria-label="Rendered preview of the improved README">
+              <p class="empty-note">The proof will be laid out here, pencil and all.</p>
+            </div>
+            <span class="proof-stamp" id="proofStamp" aria-hidden="true">Proof marked</span>
+          </div>
+        </div>
+        <p class="panel-foot">Preview safety: all HTML in the markdown is escaped before rendering, and only http/https/mailto/relative links become clickable. Scripts can never run from the preview.</p>
+      </article>
+    </section>
+
+    <!-- ===== 6. SAMPLES ===== -->
+    <section class="view" id="view-samples" aria-label="Sample READMEs">
+      <article class="panel reveal">
+        <div class="panel-head"><h2>One kept, one returned</h2><span class="panel-tag">Both invented, both labelled</span></div>
+        <p class="panel-intro">Two invented sample READMEs for a fictional project. Compare their scores, then load either one into the Analyzer to see exactly which checks pass or fail.</p>
+        <div class="grid-2 grid-2--form" id="sampleGrid"></div>
+      </article>
+      <article class="panel reveal">
+        <div class="panel-head"><h2>Side by side</h2><span class="panel-tag">Check by check</span></div>
+        <div class="table-wrap"><table class="table">
+          <caption class="sr-only">Check-by-check score comparison of the good and weak samples</caption>
+          <thead><tr><th scope="col">Check</th><th scope="col">Max</th><th scope="col">Good sample</th><th scope="col">Weak sample</th></tr></thead>
+          <tbody id="sampleCompareRows"></tbody>
+        </table></div>
+      </article>
+    </section>
+
+    <!-- ===== 7. HISTORY & REPORTS ===== -->
+    <section class="view" id="view-history" aria-label="History and reports">
+      <article class="panel reveal">
+        <div class="panel-head">
+          <h2>The archive</h2>
+          <div class="head-actions">
+            <button class="btn btn-secondary btn-sm" id="exportHistoryJson" type="button">Export JSON</button>
+            <button class="btn btn-secondary btn-sm" id="exportReportMd" type="button">Export report (.md)</button>
+            <button class="btn btn-reject btn-sm" id="clearHistory" type="button">Clear history</button>
+          </div>
+        </div>
+        <p class="panel-intro">Each analysis is saved here (name, score, checks, issue counts — not the full document text). Stored only in this browser.</p>
+        <div class="toolbar">
+          <label class="field field-grow"><span class="sr-only">Search history</span>
+            <input type="search" id="historySearch" placeholder="Search history by document name or grade…" autocomplete="off"></label>
+        </div>
+        <div class="table-wrap"><table class="table">
+          <caption class="sr-only">Saved analysis history</caption>
+          <thead><tr><th scope="col">Document</th><th scope="col">Score</th><th scope="col">Grade</th><th scope="col">Errors</th><th scope="col">Warnings</th><th scope="col">Words</th><th scope="col">When</th><th scope="col">Action</th></tr></thead>
+          <tbody id="historyRows"></tbody>
+        </table></div>
+        <p class="empty-note" id="historyEmpty" hidden>No saved analyses yet.</p>
+      </article>
+    </section>
+
+    <!-- ===== 8. SETTINGS ===== -->
+    <section class="view" id="view-settings" aria-label="Settings">
+      <div class="grid-2 grid-2--form">
+        <article class="panel reveal">
+          <div class="panel-head"><h2>House settings</h2><span class="panel-tag">Stored locally</span></div>
+          <form id="settingsForm">
+            <label class="field field-block"><span class="field-label">Long-line threshold (characters)</span>
+              <input type="number" id="settingLineLength" min="60" max="300" step="10" required>
+              <small class="field-help">Prose lines longer than this are flagged in the format checker. Code and tables are ignored.</small></label>
+            <label class="field field-block"><span class="field-label">Passing score (0–100)</span>
+              <input type="number" id="settingPassScore" min="0" max="100" step="5" required>
+              <small class="field-help">Used for the “passing” count on the cover. It does not change scoring.</small></label>
+            <label class="field checkbox-field">
+              <input type="checkbox" id="settingAutosave"> <span>Save each analysis to history automatically</span>
+            </label>
+            <button class="btn btn-primary magnetic" type="submit">Save settings</button>
+          </form>
+        </article>
+        <article class="panel reveal">
+          <div class="panel-head"><h2>Scoring formula</h2><span class="panel-tag">Printed in full</span></div>
+          <p class="panel-intro">100 points total. <strong>Pass</strong> = full points, <strong>Warn</strong> = half points, <strong>Fail</strong> = 0.</p>
+          <div class="table-wrap"><table class="table">
+            <caption class="sr-only">Points available for each README structure check</caption>
+            <thead><tr><th scope="col">Check</th><th scope="col">Points</th></tr></thead>
+            <tbody id="formulaRows"></tbody>
+          </table></div>
+          <div class="note-box" id="dataSummary"></div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Edited and set by <a href="https://github.com/mohanrathodmr" target="_blank" rel="noopener noreferrer">Mohan Rathod</a>. Corrections to the scoring rules are welcome on GitHub; your documents, meanwhile, never leave this browser.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<footer class="adoption-bar">
+  <div class="adoption-inner">
+    <p class="adoption-masthead">DocsDoctor<em>.</em></p>
+    <div class="classifieds">
+      <div>
+        <h3>About this issue</h3>
+        <p><strong>DocsDoctor</strong> marks README files in your browser: ten structure checks, link and format faults, readability figures, and a corrected skeleton that keeps your own words. There is no server to send your data to.</p>
+        <p class="fine-print">Free &amp; open source (MIT) &middot; No analytics &middot; No tracking</p>
+      </div>
+      <div>
+        <h3>On GitHub</h3>
+        <a href="https://github.com/mohanrathodmr/docs-doctor" target="_blank" rel="noopener">Star the repository</a>
+        <a href="https://github.com/mohanrathodmr/docs-doctor/issues" target="_blank" rel="noopener">Feedback / report a bug</a>
+      </div>
+      <div>
+        <h3>Pass it on</h3>
+        <a href="https://twitter.com/intent/tweet?text=DocsDoctor — free open-source tool. Try it: https://docs-doctor-scorpion21.vercel.app/" target="_blank" rel="noopener">Share on X</a>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://docs-doctor-scorpion21.vercel.app/" target="_blank" rel="noopener">Share on LinkedIn</a>
+        <a href="https://wa.me/?text=DocsDoctor — free open-source tool. Try it: https://docs-doctor-scorpion21.vercel.app/" target="_blank" rel="noopener">Send on WhatsApp</a>
+        <button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);this.textContent='Link copied'">Copy the link</button>
+      </div>
+      <div>
+        <h3>House rules</h3>
+        <p>Scores are a heuristic, printed with their working. A high mark means the structure is sound, not that the instructions are right.</p>
+      </div>
+    </div>
+    <p class="adoption-foot"><span>DocsDoctor — Documentation, edited.</span><span>Set in Fraunces &amp; Inter. Marked in red.</span></p>
+  </div>
+</footer>
+
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/analyzer.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+<!-- Anime.js via CDN: enhancement only. If it fails to load, motion.js falls back to IntersectionObserver + CSS. -->
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" crossorigin="anonymous"></script>
+<script src="assets/js/motion.js"></script>
+</body>
+</html>

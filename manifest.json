@@ -1,0 +1,18 @@
+{
+  "background_color": "#f6f1e7",
+  "description": "Analyse README files locally: transparent structure scoring, link and format checks, readability stats and a fix generator. No document leaves your browser.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f1e7'/%3E%3Ctext x='15' y='24' font-family='Georgia,serif' font-size='21' text-anchor='middle' fill='%2314120e'%3ED%3C/text%3E%3Ccircle cx='25' cy='22' r='2.6' fill='%23c8102e'/%3E%3C/svg%3E"
+    }
+  ],
+  "name": "DocsDoctor \u2014 Documentation Quality System",
+  "scope": ".",
+  "short_name": "DocsDoctor",
+  "start_url": ".",
+  "theme_color": "#f6f1e7"
+}
